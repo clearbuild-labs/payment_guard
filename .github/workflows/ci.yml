@@ -3,11 +3,11 @@ name: CI
 on:
   push:
     branches:
-      - version-15
+      - version-16
   pull_request:
 
 concurrency:
-  group: version-15-payment_guard-${{ github.event.number }}
+  group: version-16-payment_guard-${{ github.event.number }}
   cancel-in-progress: true
 
 jobs:
@@ -27,7 +27,7 @@ jobs:
         ports:
           - 11000:6379
       mariadb:
-        image: mariadb:10.6
+        image: mariadb:11.8
         env:
           MYSQL_ROOT_PASSWORD: root
         ports:
@@ -36,7 +36,7 @@ jobs:
 
     steps:
       - name: Clone
-        uses: actions/checkout@v3
+        uses: actions/checkout@v6
 
       - name: Find tests
         run: |
@@ -44,14 +44,14 @@ jobs:
           grep -rn "def test" > /dev/null
 
       - name: Setup Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v6
         with:
-          python-version: '3.11'
+          python-version: '3.14'
 
       - name: Setup Node
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v6
         with:
-          node-version: 18
+          node-version: 24
           check-latest: true
 
       - name: Cache pip
@@ -77,25 +77,24 @@ jobs:
 
       - name: Install MariaDB Client
         run: |
+          sudo apt update
           sudo apt-get install mariadb-client
-          # MariaDB 10.6 server has no TLS, but newer clients require it by default
-          printf "[client]\nskip-ssl\n" > ~/.my.cnf
 
       - name: Setup
         run: |
           pip install frappe-bench
-          bench init --frappe-branch version-15 --skip-redis-config-generation --skip-assets --python "$(which python)" ~/frappe-bench
-          mariadb --host 127.0.0.1 --port 3306 -u root -proot -e "SET GLOBAL character_set_server = 'utf8mb4'"
-          mariadb --host 127.0.0.1 --port 3306 -u root -proot -e "SET GLOBAL collation_server = 'utf8mb4_unicode_ci'"
+          bench init --frappe-branch version-16 --skip-redis-config-generation --skip-assets --python "$(which python)" ~/frappe-bench
 
       - name: Install
         working-directory: /home/runner/frappe-bench
         run: |
-          bench get-app --branch version-15 erpnext
+          bench get-app --branch version-16 erpnext
+          bench get-app --branch version-16 payments
           bench get-app payment_guard $GITHUB_WORKSPACE
           bench setup requirements --dev
           bench new-site --db-root-password root --admin-password admin test_site
           bench --site test_site install-app erpnext
+          bench --site test_site install-app payments
           bench --site test_site install-app payment_guard
           bench build
         env:

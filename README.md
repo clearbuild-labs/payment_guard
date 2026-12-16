@@ -37,17 +37,17 @@ translation in `payment_guard/locale/es.po`.
 
 ### Compatibility
 
-Written for ERPNext and Frappe **version 15**; every doctype and field name it uses was checked against the
-`version-15` branches of `frappe/frappe` and `frappe/erpnext` (see the docstring of `payment_guard/events.py`).
-Frappe and ERPNext publish both v15 and v16 releases. On the `version-16` branch of `frappe/erpnext` the fields of
-Purchase Invoice, Payment Entry and Bank Account that the app reads are the same (and Bank Account still tracks
-changes); the app has not been run on v16 yet (see "Not yet checked").
+Two branches, one per release line: `version-15` for Frappe and ERPNext 15, and `version-16` for Frappe and
+ERPNext 16. The code is the same in both; only the declared versions and the CI differ. The bench tests pass on
+both (December 2026: Frappe 15.131 with ERPNext 15, and Frappe 16.66 with ERPNext 16). On v16 the tests also
+need Frappe's `payments` app, because ERPNext 16 builds its test records with it; Payment Guard itself does not
+use it.
 
 ### Install with bench
 
 ```bash
 cd frappe-bench
-bench get-app https://github.com/clearbuild-labs/payment_guard --branch version-15
+bench get-app https://github.com/clearbuild-labs/payment_guard --branch version-16
 bench --site your-site install-app payment_guard
 bench --site your-site migrate
 bench build --app payment_guard
@@ -79,8 +79,6 @@ compiled to `sites/assets/locale/<lang>/LC_MESSAGES/payment_guard.mo`), and stil
 
 ### Not yet checked
 
-- Behaviour on Frappe/ERPNext v16. The bench tests pass on Frappe 15 and ERPNext 15 (version-15 branches,
-  December 2026); v16 has not been run yet.
 - The exact options of the bench translation commands above (`generate-pot-file`, `compile-po-to-mo`); the
   Frappe docs page listing them could not be read.
 

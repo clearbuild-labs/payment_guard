@@ -19,7 +19,13 @@ ALERT = "Payment Guard Alert"
 
 
 def _company():
-    return frappe.db.get_value("Company", {}, "name")
+    """A company with the default cash and payable accounts that the test payments use."""
+    return frappe.db.get_value(
+        "Company",
+        {"default_cash_account": ["is", "set"], "default_payable_account": ["is", "set"]},
+        "name",
+        order_by="creation asc",
+    )
 
 
 def _supplier():
