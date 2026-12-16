@@ -29,6 +29,5 @@ doc_events = {
 
 after_install = "payment_guard.install.after_install"
 
-# `bench run-tests --app payment_guard` only runs this app's before_tests hook, so the ERPNext setup that its
-# test records need (company, warehouse types, fiscal year) is borrowed from ERPNext itself.
-before_tests = "erpnext.setup.utils.before_tests"
+# `bench run-tests --app payment_guard` only runs this app's before_tests hook; see payment_guard/testing.py.
+before_tests = "payment_guard.testing.before_tests"

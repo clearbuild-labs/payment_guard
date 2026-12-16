@@ -39,9 +39,11 @@ traducción al español en `payment_guard/locale/es.po`.
 
 ### Compatibilidad
 
-Escrita para ERPNext y Frappe **versión 15**; todos los nombres de doctype y de campo se han comprobado en las
-ramas `version-15` de `frappe/frappe` y `frappe/erpnext`. Frappe y ERPNext publican versiones 15 y 16. En la rama `version-16` de `frappe/erpnext` los campos que lee la
-aplicación en Purchase Invoice, Payment Entry y Bank Account son los mismos, pero aún no se ha probado en la 16.
+Dos ramas, una por versión: `version-15` para Frappe y ERPNext 15, y `version-16` para Frappe y ERPNext 16. El
+código es el mismo en las dos; solo cambian las versiones declaradas y la CI. Las pruebas de bench pasan en las dos
+(diciembre de 2026: Frappe 15.131 con ERPNext 15, y Frappe 16.66 con ERPNext 16). En la 16, las pruebas necesitan
+además la aplicación `payments` de Frappe, porque ERPNext 16 crea con ella sus registros de prueba; Payment Guard no
+la usa.
 
 ### Instalación con bench
 
