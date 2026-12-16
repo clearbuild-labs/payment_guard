@@ -1,0 +1,163 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-15 18:00:00.000000",
+ "description": "Thresholds of the Payment Guard checks. Payment Guard never sends anything outside ERPNext.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "block_on_submit",
+  "record_alerts",
+  "checks_section",
+  "check_duplicates",
+  "duplicate_days",
+  "check_unusual_amount",
+  "unusual_ratio",
+  "unusual_min_history",
+  "column_break_checks",
+  "check_bank_change",
+  "bank_change_days",
+  "new_supplier_days",
+  "check_non_working_day",
+  "holiday_list"
+ ],
+ "fields": [
+  {
+   "default": "1",
+   "description": "Run the checks on Purchase Invoices and outgoing Payment Entries.",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled"
+  },
+  {
+   "default": "0",
+   "description": "Off by default: the checks only warn. When on, a document with a finding cannot be submitted until the finding goes away or this option is turned off.",
+   "fieldname": "block_on_submit",
+   "fieldtype": "Check",
+   "label": "Block submission instead of warning"
+  },
+  {
+   "default": "1",
+   "description": "Keep a Payment Guard Alert for each finding on a submitted document.",
+   "fieldname": "record_alerts",
+   "fieldtype": "Check",
+   "label": "Record alerts for review"
+  },
+  {
+   "fieldname": "checks_section",
+   "fieldtype": "Section Break",
+   "label": "Checks"
+  },
+  {
+   "default": "1",
+   "fieldname": "check_duplicates",
+   "fieldtype": "Check",
+   "label": "Duplicate supplier invoices"
+  },
+  {
+   "default": "10",
+   "depends_on": "check_duplicates",
+   "description": "Two invoices of the same supplier with the same total and supplier invoice dates this many days apart or less.",
+   "fieldname": "duplicate_days",
+   "fieldtype": "Int",
+   "label": "Same total within (days)"
+  },
+  {
+   "default": "1",
+   "fieldname": "check_unusual_amount",
+   "fieldtype": "Check",
+   "label": "Unusual amounts"
+  },
+  {
+   "default": "2.5",
+   "depends_on": "check_unusual_amount",
+   "fieldname": "unusual_ratio",
+   "fieldtype": "Float",
+   "label": "Times the supplier's median"
+  },
+  {
+   "default": "4",
+   "depends_on": "check_unusual_amount",
+   "fieldname": "unusual_min_history",
+   "fieldtype": "Int",
+   "label": "Minimum previous invoices"
+  },
+  {
+   "fieldname": "column_break_checks",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "check_bank_change",
+   "fieldtype": "Check",
+   "label": "Supplier bank account changes"
+  },
+  {
+   "default": "30",
+   "depends_on": "check_bank_change",
+   "fieldname": "bank_change_days",
+   "fieldtype": "Int",
+   "label": "Account added or changed within (days)"
+  },
+  {
+   "default": "60",
+   "depends_on": "check_bank_change",
+   "fieldname": "new_supplier_days",
+   "fieldtype": "Int",
+   "label": "Supplier counts as new for (days)"
+  },
+  {
+   "default": "1",
+   "fieldname": "check_non_working_day",
+   "fieldtype": "Check",
+   "label": "Payments on weekends or holidays"
+  },
+  {
+   "depends_on": "check_non_working_day",
+   "description": "Leave empty to use the company's default holiday list.",
+   "fieldname": "holiday_list",
+   "fieldtype": "Link",
+   "label": "Holiday List",
+   "options": "Holiday List"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-15 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Payment Guard",
+ "name": "Payment Guard Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 0,
+   "print": 1,
+   "read": 1,
+   "report": 0,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 0,
+   "print": 1,
+   "read": 1,
+   "report": 0,
+   "role": "Accounts Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

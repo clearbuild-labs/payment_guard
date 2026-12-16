@@ -1,0 +1,175 @@
+# Translations template for Payment Guard.
+# Copyright (C) 2026 Clearbuild Labs
+# This file is distributed under the same license as the Payment Guard project.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Payment Guard 0.1.0\n"
+"Report-Msgid-Bugs-To: federico@clearbuildlabs.com\n"
+"POT-Creation-Date: 2026-12-15 18:00+0100\n"
+"PO-Revision-Date: 2026-12-15 18:00+0100\n"
+"Last-Translator: Clearbuild Labs\n"
+"Language-Team: Spanish\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Clearbuild Labs\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+
+msgid "Payment Guard"
+msgstr "Payment Guard"
+
+msgid "Payment Guard Settings"
+msgstr "Ajustes de Payment Guard"
+
+msgid "Payment Guard Alert"
+msgstr "Aviso de Payment Guard"
+
+msgid "Possible duplicate invoice"
+msgstr "Posible factura duplicada"
+
+msgid "Unusual amount"
+msgstr "Importe inusual"
+
+msgid "Supplier bank account changed recently"
+msgstr "Cuenta bancaria del proveedor cambiada hace poco"
+
+msgid "Payment on a weekend or holiday"
+msgstr "Pago en fin de semana o festivo"
+
+msgid "another account"
+msgstr "otra cuenta"
+
+msgid "Enabled"
+msgstr "Activado"
+
+msgid "Run the checks on Purchase Invoices and outgoing Payment Entries."
+msgstr "Ejecuta las comprobaciones en las facturas de compra y en las entradas de pago salientes."
+
+msgid "Block submission instead of warning"
+msgstr "Bloquear el envío en lugar de avisar"
+
+msgid "Off by default: the checks only warn. When on, a document with a finding cannot be submitted until the finding goes away or this option is turned off."
+msgstr "Desactivado por defecto: las comprobaciones solo avisan. Si se activa, un documento con un aviso no se puede validar hasta que el aviso desaparezca o se desactive esta opción."
+
+msgid "Record alerts for review"
+msgstr "Guardar los avisos para revisarlos"
+
+msgid "Keep a Payment Guard Alert for each finding on a submitted document."
+msgstr "Guarda un aviso de Payment Guard por cada hallazgo en un documento validado."
+
+msgid "Checks"
+msgstr "Comprobaciones"
+
+msgid "Duplicate supplier invoices"
+msgstr "Facturas de proveedor duplicadas"
+
+msgid "Same total within (days)"
+msgstr "Mismo total en un plazo de (días)"
+
+msgid "Two invoices of the same supplier with the same total and supplier invoice dates this many days apart or less."
+msgstr "Dos facturas del mismo proveedor con el mismo total y fechas de factura separadas por estos días o menos."
+
+msgid "Unusual amounts"
+msgstr "Importes inusuales"
+
+msgid "Times the supplier's median"
+msgstr "Veces la mediana del proveedor"
+
+msgid "Minimum previous invoices"
+msgstr "Mínimo de facturas anteriores"
+
+msgid "Supplier bank account changes"
+msgstr "Cambios de cuenta bancaria del proveedor"
+
+msgid "Account added or changed within (days)"
+msgstr "Cuenta añadida o cambiada en un plazo de (días)"
+
+msgid "Supplier counts as new for (days)"
+msgstr "El proveedor se considera nuevo durante (días)"
+
+msgid "Payments on weekends or holidays"
+msgstr "Pagos en fin de semana o festivo"
+
+msgid "Holiday List"
+msgstr "Lista de festivos"
+
+msgid "Leave empty to use the company's default holiday list."
+msgstr "Déjelo vacío para usar la lista de festivos por defecto de la empresa."
+
+msgid "Thresholds of the Payment Guard checks. Payment Guard never sends anything outside ERPNext."
+msgstr "Umbrales de las comprobaciones de Payment Guard. Payment Guard nunca envía nada fuera de ERPNext."
+
+msgid "Check"
+msgstr "Comprobación"
+
+msgid "Status"
+msgstr "Estado"
+
+msgid "Open"
+msgstr "Abierto"
+
+msgid "Reviewed"
+msgstr "Revisado"
+
+msgid "Dismissed"
+msgstr "Descartado"
+
+msgid "Duplicate invoice"
+msgstr "Factura duplicada"
+
+msgid "Bank account change"
+msgstr "Cambio de cuenta bancaria"
+
+msgid "Non-working day"
+msgstr "Día no laborable"
+
+msgid "Supplier"
+msgstr "Proveedor"
+
+msgid "Company"
+msgstr "Empresa"
+
+msgid "Reference Type"
+msgstr "Tipo de referencia"
+
+msgid "Reference"
+msgstr "Referencia"
+
+msgid "Posting Date"
+msgstr "Fecha de contabilización"
+
+msgid "Amount at stake"
+msgstr "Importe en juego"
+
+msgid "Currency"
+msgstr "Moneda"
+
+msgid "Details"
+msgstr "Detalles"
+
+msgid "Reason"
+msgstr "Motivo"
+
+msgid "Related documents"
+msgstr "Documentos relacionados"
+
+msgid "Review note"
+msgstr "Nota de revisión"
+
+msgid "Figures (JSON)"
+msgstr "Cifras (JSON)"
+
+msgid "Fingerprint"
+msgstr "Huella"
+
+msgid "A finding of Payment Guard on a submitted Purchase Invoice or Payment Entry, for a person to review."
+msgstr "Un hallazgo de Payment Guard en una factura de compra o entrada de pago validada, para que una persona lo revise."
+
+msgid "{0} cannot be negative."
+msgstr "{0} no puede ser negativo."
+
+msgid "The unusual amount ratio has to be greater than 1."
+msgstr "La proporción de importe inusual tiene que ser mayor que 1."

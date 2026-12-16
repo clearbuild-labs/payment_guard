@@ -1,0 +1,173 @@
+# Translations template for Payment Guard.
+# Copyright (C) 2026 Clearbuild Labs
+# This file is distributed under the same license as the Payment Guard project.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Payment Guard 0.1.0\n"
+"Report-Msgid-Bugs-To: federico@clearbuildlabs.com\n"
+"POT-Creation-Date: 2026-12-15 18:00+0100\n"
+"PO-Revision-Date: 2026-12-15 18:00+0100\n"
+"Last-Translator: Clearbuild Labs\n"
+"Language-Team: Clearbuild Labs <federico@clearbuildlabs.com>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Clearbuild Labs\n"
+
+
+msgid "Payment Guard"
+msgstr ""
+
+msgid "Payment Guard Settings"
+msgstr ""
+
+msgid "Payment Guard Alert"
+msgstr ""
+
+msgid "Possible duplicate invoice"
+msgstr ""
+
+msgid "Unusual amount"
+msgstr ""
+
+msgid "Supplier bank account changed recently"
+msgstr ""
+
+msgid "Payment on a weekend or holiday"
+msgstr ""
+
+msgid "another account"
+msgstr ""
+
+msgid "Enabled"
+msgstr ""
+
+msgid "Run the checks on Purchase Invoices and outgoing Payment Entries."
+msgstr ""
+
+msgid "Block submission instead of warning"
+msgstr ""
+
+msgid "Off by default: the checks only warn. When on, a document with a finding cannot be submitted until the finding goes away or this option is turned off."
+msgstr ""
+
+msgid "Record alerts for review"
+msgstr ""
+
+msgid "Keep a Payment Guard Alert for each finding on a submitted document."
+msgstr ""
+
+msgid "Checks"
+msgstr ""
+
+msgid "Duplicate supplier invoices"
+msgstr ""
+
+msgid "Same total within (days)"
+msgstr ""
+
+msgid "Two invoices of the same supplier with the same total and supplier invoice dates this many days apart or less."
+msgstr ""
+
+msgid "Unusual amounts"
+msgstr ""
+
+msgid "Times the supplier's median"
+msgstr ""
+
+msgid "Minimum previous invoices"
+msgstr ""
+
+msgid "Supplier bank account changes"
+msgstr ""
+
+msgid "Account added or changed within (days)"
+msgstr ""
+
+msgid "Supplier counts as new for (days)"
+msgstr ""
+
+msgid "Payments on weekends or holidays"
+msgstr ""
+
+msgid "Holiday List"
+msgstr ""
+
+msgid "Leave empty to use the company's default holiday list."
+msgstr ""
+
+msgid "Thresholds of the Payment Guard checks. Payment Guard never sends anything outside ERPNext."
+msgstr ""
+
+msgid "Check"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Open"
+msgstr ""
+
+msgid "Reviewed"
+msgstr ""
+
+msgid "Dismissed"
+msgstr ""
+
+msgid "Duplicate invoice"
+msgstr ""
+
+msgid "Bank account change"
+msgstr ""
+
+msgid "Non-working day"
+msgstr ""
+
+msgid "Supplier"
+msgstr ""
+
+msgid "Company"
+msgstr ""
+
+msgid "Reference Type"
+msgstr ""
+
+msgid "Reference"
+msgstr ""
+
+msgid "Posting Date"
+msgstr ""
+
+msgid "Amount at stake"
+msgstr ""
+
+msgid "Currency"
+msgstr ""
+
+msgid "Details"
+msgstr ""
+
+msgid "Reason"
+msgstr ""
+
+msgid "Related documents"
+msgstr ""
+
+msgid "Review note"
+msgstr ""
+
+msgid "Figures (JSON)"
+msgstr ""
+
+msgid "Fingerprint"
+msgstr ""
+
+msgid "A finding of Payment Guard on a submitted Purchase Invoice or Payment Entry, for a person to review."
+msgstr ""
+
+msgid "{0} cannot be negative."
+msgstr ""
+
+msgid "The unusual amount ratio has to be greater than 1."
+msgstr ""

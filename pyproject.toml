@@ -1,0 +1,40 @@
+[project]
+name = "payment_guard"
+authors = [
+    { name = "Clearbuild Labs", email = "federico@clearbuildlabs.com"}
+]
+description = "Payment checks for ERPNext: duplicate supplier invoices, supplier bank account changes, payments on weekends or holidays and unusual amounts"
+requires-python = ">=3.10"
+readme = "README.md"
+dynamic = ["version"]
+dependencies = [
+    # "frappe~=15.0.0" # Installed and managed by bench.
+]
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+# These dependencies are only installed when developer mode is enabled
+[tool.bench.dev-dependencies]
+# package_name = "~=1.1.0"
+
+[deploy.dependencies.apt]
+packages = []
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["F", "E", "W", "I", "UP", "B", "RUF"]
+ignore = [
+    "B017", # assertRaises(Exception) - should be more specific
+    "E501", # line too long (the formatter takes care of it)
+    "F401", # "unused" imports
+]
+typing-modules = ["frappe.types.DF"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
